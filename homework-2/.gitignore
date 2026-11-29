@@ -1,0 +1,5 @@
+data/
+.cache/
+frontend/coverage/
+frontend/playwright-report/
+frontend/test-results/

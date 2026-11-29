@@ -1,0 +1,36 @@
+[
+  {
+    "customer_id": "customer-001",
+    "customer_email": "customer1@example.com",
+    "customer_name": "Sample Customer 1",
+    "subject": "Can't access my login",
+    "description": "Synthetic support request 1. Please help us investigate this issue. Includes Unicode: \u041a\u0438\u0457\u0432 & caf\u00e9.",
+    "status": "new",
+    "tags": [
+      "sample",
+      "training"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "customer-001",
+    "customer_email": "invalid",
+    "customer_name": "Sample Customer 1",
+    "subject": "",
+    "description": "short",
+    "status": "new",
+    "tags": [
+      "sample",
+      "training"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox",
+      "device_type": "desktop"
+    }
+  }
+]
