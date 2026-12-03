@@ -1,0 +1,81 @@
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+.rail {
+  width: 78px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  background: #173b32;
+  color: #e6efdd;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 24px 0;
+  gap: 54px;
+}
+.brand {
+  color: #eff4d0;
+  text-decoration: none;
+  font-size: 36px;
+  font-weight: 700;
+}
+.brand span {
+  font-size: 23px;
+}
+.rail-title {
+  writing-mode: vertical-rl;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+.rail-bottom {
+  margin-top: auto;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+main {
+  width: 100%;
+  max-width: 1600px;
+  margin-left: 78px;
+  padding: 40px 44px 20px;
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #7a8571;
+  gap: 20px;
+  padding: 25px 0 5px;
+}
+@media (max-width: 1000px) {
+  main {
+    padding: 30px 24px;
+  }
+}
+@media (max-width: 550px) {
+  .rail {
+    width: 44px;
+    padding: 20px 0;
+  }
+  .brand {
+    font-size: 24px;
+  }
+  .brand span {
+    display: none;
+  }
+  .rail-title {
+    font-size: 8px;
+  }
+  .rail-bottom {
+    font-size: 7px;
+  }
+  main {
+    margin-left: 44px;
+    padding: 24px 12px;
+  }
+  footer {
+    flex-direction: column;
+    font-size: 8px;
+  }
+}

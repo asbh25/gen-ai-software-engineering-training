@@ -38,18 +38,18 @@ Go's idiomatic *_test.go files live beside the tested package in src/support, ra
 | Integration | test_integration_test.go | 5 workflows, plus upload failures and actual sample checks |
 | Performance | test_performance_test.go | 5 dataset-size checks and 6 benchmarks |
 
-The five integration workflows are ticket lifecycle, classified partial import, 24 concurrent real HTTP creates, combined filters, and restart durability. An additional Playwright test covers real UI create/edit/override/reclassify/import/filter/delete and 375px layout. Frontend component/API tests cover 15 cases, including errors and optional metadata. All eight groups exceed or meet the 56 specified cases in aggregate; the performance group uses meaningful Go benchmarks and dataset checks rather than timing-sensitive pass/fail assertions.
+The five integration workflows are ticket lifecycle, classified partial import, 24 concurrent real HTTP creates, combined filters, and restart durability. An additional Playwright test covers real UI create/edit/override/reclassify/import/filter/delete and 375px layout. Frontend tests cover 16 cases across `app/App.test.tsx`, `features/tickets/model/draft.test.ts` and `shared/api/http.test.ts`, including errors, optional metadata and draft reset/cancellation behavior. App-level tests exercise the complete component/hook/API composition rather than mocking component internals. All eight groups exceed or meet the 56 specified cases in aggregate; the performance group uses meaningful Go benchmarks and dataset checks rather than timing-sensitive pass/fail assertions.
 
-## Coverage evidence (2026-11-25)
+## Coverage evidence (React component refactor 2026-11-29)
 
 | Scope | Statements | Lines | Functions | Branches |
 | --- | --- | --- | --- | --- |
 | All Go packages, including startup | 375/403 = 93.0521% | Go reports statements | — | — |
-| Frontend App.svelte + api.ts | 500/502 = 99.60% | 100% | 100% | 92/124 = 74.19% |
+| React app, layout, ticket feature, hooks, model and shared HTTP/formatting | 185/185 = 100% | 177/177 = 100% | 97/97 = 100% | 69/73 = 94.52% |
 
 Go's startup main function is not exercised by unit coverage and is included at 0%; the browser run exercises startup separately. The script merges duplicate blocks emitted by coverpkg before computing the unrounded total. It rejects <=85%, without excluding startup or error paths.
 
-Frontend statement, line and function gates are >85%; branch coverage is reported, not gated. The earlier plan proposed a branch gate too. Current Svelte/V8 mapping includes compiler-generated text fallbacks and binding branches, so that additional target is not met. We retained the full measured branch figure and did not add malformed-ticket tests solely to execute generated fallback code. No backend/frontend percentages are averaged.
+React statement, line, function and branch gates are each >85%. Coverage includes runtime TypeScript/TSX throughout src, including all extracted components, hooks, endpoint calls, constants, draft conversion and shared utilities. Exclusions are the minimal createRoot bootstrap, tests/setup and files containing only type declarations. The Go profile above is retained from the verified 2026-11-25 run because the backend source did not change in this refactor. Frontend metrics were measured again on 2026-11-29. No backend/frontend percentages are averaged. The earlier Svelte checkpoint had 74.19% branch coverage; the React implementation satisfies the additional branch target without lowering thresholds or excluding components.
 
 Raw Go profile: docs/coverage.out; browsable source report: docs/backend-coverage.html. Frontend report is generated at frontend/coverage/index.html (ignored); archived summary: docs/frontend-coverage-summary.json. Screenshot: docs/screenshots/test_coverage.png. No benchmark or browser screenshot is a substitute for coverage instrumentation.
 

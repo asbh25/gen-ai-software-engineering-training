@@ -2,11 +2,22 @@
 
 ## Components and flow
 
-Go's standard HTTP mux routes to a shared ticket model, import adapters and a SQLite store. The Svelte client is served as static assets in built mode; Vite proxies API requests during development. SQLite stores each ticket as JSON keyed by UUID, including classification history. A process mutex serializes database operations, and a single SQL connection avoids writer contention within the process.
+Go's standard HTTP mux routes to a shared ticket model, import adapters and a SQLite store. The React/TypeScript client is served as static assets in built mode; Vite proxies API requests during development. SQLite stores each ticket as JSON keyed by UUID, including classification history. A process mutex serializes database operations, and a single SQL connection avoids writer contention within the process.
+
+The frontend is organized around the tickets feature:
+
+- `app/App.tsx` composes the shared layout and tickets page; it owns no API or form state.
+- `components/layout` owns the sidebar, page shell, footer and layout CSS.
+- `features/tickets/TicketsPage.tsx` connects the feature's components to `hooks/useTicketWorkspace.ts`, which coordinates loading, selection, filters, CRUD, classification, imports and operation feedback. Its initial effect ignores responses after cleanup, including StrictMode's development remount.
+- `features/tickets/api/ticketApi.ts` owns typed endpoint calls; `shared/api/http.ts` owns generic HTTP serialization and error handling. UI components do not construct API requests.
+- `features/tickets/model` owns ticket types, constants and draft conversion.
+- `features/tickets/components` separates inbox/list/card/filters, editor/form/field groups, persisted details/classification, import/summary and workspace header/statistics.
+- Form drafts and tag input text stay inside the editor; file, format and checkbox state stay inside the import panel. New-ticket sessions reset drafts, and cancelling an edit discards unsaved values.
+- Global element styles, shared layout CSS and ticket-feature CSS have separate owners. Behavior tests live beside the app, model and HTTP modules they exercise.
 
 ```mermaid
 flowchart TB
-    Browser[Svelte browser UI] --> HTTP[Go HTTP handlers]
+    Browser[React browser UI] --> HTTP[Go HTTP handlers]
     HTTP --> Parser[CSV / JSON / XML parsers]
     Parser --> Validation[Normalized input + validation]
     HTTP --> Validation
@@ -41,7 +52,7 @@ sequenceDiagram
 
 ## Contract choices
 
-Go + Svelte is user-confirmed. SQLite needs no service and survives restart. JSON storage keeps the homework schema readable and history changes simple, at the cost of unindexed filtering: lists scan/deserialize all tickets. This is a small local application, not a large support platform. Multiple API processes would require transactional read-modify-write protection beyond the process mutex.
+Go + React is user-confirmed. SQLite needs no service and survives restart. JSON storage keeps the homework schema readable and history changes simple, at the cost of unindexed filtering: lists scan/deserialize all tickets. This is a small local application, not a large support platform. Multiple API processes would require transactional read-modify-write protection beyond the process mutex.
 
 PUT is replacement of editable input, with server-owned identity/time/history retained. Omitted optional fields reset to defaults. Category/priority edits append a manual override decision. Subsequent edits preserve that flag; explicit auto-classify intentionally replaces it. The last automatic classification remains visible separately from current manual values. Text edits do not silently reclassify. resolved_at is set on entering resolved/closed and cleared on reopening.
 

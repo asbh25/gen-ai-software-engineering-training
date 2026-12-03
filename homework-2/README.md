@@ -1,6 +1,6 @@
 # Intelligent Customer Support System
 
-Homework 2 · Author: asbh25 (repository Git identity) · Go + Svelte + SQLite
+Homework 2 · Author: asbh25 (repository Git identity) · Go + React + SQLite
 
 A local support-agent workspace with ticket CRUD, combined category/priority/status filtering, CSV/JSON/XML imports, automatic classification, manual overrides, and persisted decision history. The responsive frontend uses the real API and displays validation, import failures, metadata, confidence, reasoning, and keywords.
 
@@ -23,8 +23,8 @@ For frontend development, keep the API running on :8080 and run `npm run dev` in
 
 ```mermaid
 flowchart LR
-    Agent --> Svelte[Svelte UI]
-    Svelte --> API[Go REST API]
+    Agent --> React[React UI]
+    React --> API[Go REST API]
     API --> Imports[CSV / JSON / XML adapters]
     API --> Validator[Shared validation]
     Imports --> Validator
@@ -38,16 +38,40 @@ flowchart LR
 | --- | --- |
 | src/cmd/server | HTTP startup and static frontend serving |
 | src/support | Model, store, imports, classifier, handlers and eight Go test groups |
-| frontend/src | Svelte UI, typed API client, component/client tests |
+| frontend/src | React UI, typed API client, component/client tests |
 | frontend/e2e | Real-API browser lifecycle and mobile checks |
 | demo | CSV 50 / JSON 20 / XML 30 synthetic samples and generator |
 | tests/fixtures | Mixed-validity and malformed files |
 | scripts | Verification and strict coverage gate |
 | docs | Coverage profile/report, model provenance and screenshots |
 
+Frontend source layout:
+
+```text
+frontend/src/
+├── app/                         # App composition, behavior tests, global styles
+├── components/layout/           # Shared shell, sidebar and footer
+├── features/tickets/
+│   ├── api/                     # Typed ticket endpoint client
+│   ├── model/                   # Types, constants and draft conversion
+│   ├── hooks/                   # Workspace state and asynchronous actions
+│   ├── components/
+│   │   ├── inbox/               # List, card and filters
+│   │   ├── editor/              # Form and customer/ticket/metadata field groups
+│   │   ├── details/             # Ticket details and classification result
+│   │   ├── import/              # Upload controls and import summary
+│   │   └── workspace/           # Header and statistics
+│   ├── TicketsPage.tsx
+│   └── styles.css
+├── shared/api/                  # Generic HTTP client
+├── shared/lib/                  # Shared formatting
+├── test/                        # Test setup
+└── main.tsx
+```
+
 ## Decisions and AI use
 
-Go + Svelte were explicitly confirmed by the user. Go is outside TASKS.md's listed backend choices; instructor acceptance remains unverified. Task 4 says five documentation files but names four: HOWTORUN.md, required by the parent README, is the proposed fifth. TASKS.md is preserved unchanged.
+Go was explicitly confirmed by the user; the frontend was subsequently migrated to React at the user's request. The original Go/Svelte implementation is checkpointed in commit `43931fd`. Go is outside TASKS.md's listed backend choices; instructor acceptance remains unverified. Task 4 says five documentation files but names four: HOWTORUN.md, required by the parent README, is the proposed fifth. TASKS.md is preserved unchanged.
 
 Classification uses deterministic rules without an external AI service. Confidence is a rule score, not a probability. SQLite persists tickets and decisions; a single process serializes operations. This local homework application has no authentication or authorization.
 

@@ -28,7 +28,7 @@ Prefer data/tickets.db (ignored by Git). Reuse the path after restart to preserv
 
 ## Frontend development
 
-Keep the API on :8080, then run `npm run dev` inside homework-2/frontend and open http://127.0.0.1:5173. Vite proxies /tickets and /health to Go. This follows the [Vite Svelte template approach](https://vite.dev/guide/).
+Keep the API on :8080, then run `npm run dev` inside homework-2/frontend and open http://127.0.0.1:5173. Vite proxies /tickets and /health to Go. This uses [React with the existing Vite build setup](https://react.dev/learn/add-react-to-an-existing-project).
 
 ## Sample imports
 
