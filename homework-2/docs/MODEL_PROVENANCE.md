@@ -7,7 +7,7 @@ The four audience documents named in TASKS.md Task 4 now come from **four differ
 | Document | Audience | Current drafting model | Attempt | Review status |
 | --- | --- | --- | --- | --- |
 | README.md | Developers | gpt-6.1-sol (Codex, high effort) | 2026-11-25-02, revised 2026-11-29 | Commands cross-checked against implementation. Reviewer edits by claude-opus-5-5: provenance sentence (2026-12-03) and a "Screenshots" section embedding existing images (2026-12-04, user prompt "додай скріншоти в readme"). The drafted text is unchanged |
-| HOWTORUN.md | Operators/developers | gpt-6.1-sol (Codex, high effort) | 2026-11-25-02, revised 2026-11-29 | Native path exercised; Docker unverified |
+| HOWTORUN.md | Operators/developers | gpt-6.1-sol (Codex, high effort) | 2026-11-25-02, revised 2026-11-29 | Native path exercised. Docker path verified 2026-12-04; the reviewer replaced the "not built or tested" sentence with the verification result |
 | API_REFERENCE.md | API consumers | **claude-sonnet-5-5** (Claude Code subagent) | 2026-12-03-sonnet | Rewritten from scratch. Claims checked against Go source by drafter (file:line list) and spot-checked by reviewer. Examples were derived from source on 2026-12-03 and **verified against a live server on 2026-12-04** (44/44 checks). Reviewer added one note on JSON escaping |
 | ARCHITECTURE.md | Technical leads | **claude-opus-5-5** (Claude Code main session) | 2026-12-03-opus | Rewritten from scratch. Claims checked against src/support/*.go, main.go, vite.config.ts, Dockerfile, compose.yaml. Mermaid not visually rendered |
 | TESTING_GUIDE.md | QA engineers | **claude-haiku-5-5** (Claude Code subagent) | 2026-12-03-haiku | Rewritten from scratch. Case counts recounted from test files; frontend tests re-run (16 passed). On 2026-12-04 the reviewer refreshed the measured data (benchmarks, coverage dates, re-run table) after a full verification run. Structure and prose by the drafter are unchanged |
@@ -58,6 +58,19 @@ Reviewer data edits on 2026-12-04:
 - API_REFERENCE.md: one sentence on JSON escaping.
 - README.md: screenshot date.
 The authorship of the drafts is unchanged.
+
+## Docker verification — 2026-12-04
+
+Exact user prompt: `зроби перевірку` ("do the check"), referring to the proposal to verify the Docker path. Performed by claude-opus-5-5 (reviewer role).
+
+- `docker compose -p hw2check up --build -d` (Docker 29.8.1, macOS arm64): all three Dockerfile stages built. The final image is about 34 MB.
+- `/health` returned `{"status":"ok"}`. `/` served the React build and its JS asset returned 200.
+- Inside the container the process runs as uid 100 `support`, and `/data/tickets.db` is owned by `support`.
+- The same 44-assertion live API check passed against the container. `npm run e2e` (Vite proxy to the container) passed 2/2. Screenshots from this run were discarded to keep the native-run evidence.
+- Persistence: 101 tickets before `docker compose down`, 101 after `up`, on the same named volume.
+- Clean-up: `docker compose -p hw2check down -v --rmi local` removed the container, volume, network and project image. The base images stay in the local Docker cache.
+
+Reviewer edits: HOWTORUN.md (one sentence on the Docker section) and TESTING_GUIDE.md section 8 (Docker limitation line).
 
 ## Earlier history (single-model drafts)
 

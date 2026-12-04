@@ -373,5 +373,5 @@ Benchmark output and browser screenshots do not replace coverage instrumentation
 - **E2E is not run in verification.** `scripts/verify.sh` does not start the API or Chrome. Run `npm run e2e` separately.
 - **E2E needs a local Chrome.** The default path is the macOS app. Set `CHROME_PATH` on other platforms.
 - **E2E overwrites screenshots** in `docs/screenshots/`.
-- **Docker is not verified.** `compose.yaml` and `Dockerfile` were not built or run for this guide.
+- **Docker is verified manually only.** On 2026-12-04 `docker compose up --build` was checked (the API checks, e2e and volume persistence all passed). There is no automated Docker check in `scripts/verify.sh`.
 - **Mermaid diagrams are not visually checked** in this guide. They are standard flowchart syntax, but no rendering was reviewed.

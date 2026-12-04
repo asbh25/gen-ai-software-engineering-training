@@ -56,7 +56,7 @@ Playwright starts Vite and uses installed macOS Chrome by default. On another pl
 
 ## Docker alternative
 
-From homework-2, `docker compose up --build` builds frontend/backend and exposes http://127.0.0.1:8080; volume tickets preserves data. Stop with `docker compose down`. **This alternative is supplied but was not built or tested in this session.**
+From homework-2, `docker compose up --build` builds frontend/backend and exposes http://127.0.0.1:8080; volume tickets preserves data. Stop with `docker compose down`. Verified on 2026-12-04 with Docker 29.8.1 on macOS arm64: the image builds (about 34 MB), the server runs as the non-root `support` user, the UI and API respond on :8080, the Playwright e2e suite passes against the container, and tickets survive `docker compose down` / `up`. Use `docker compose down -v` to also delete the data volume.
 
 ## Troubleshooting
 
