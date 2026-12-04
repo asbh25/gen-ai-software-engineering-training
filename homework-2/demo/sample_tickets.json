@@ -1,0 +1,342 @@
+[
+  {
+    "customer_id": "customer-001",
+    "customer_email": "customer1@example.com",
+    "customer_name": "Sample Customer 1",
+    "subject": "Can't access my login",
+    "description": "Synthetic support request 1. Please help us investigate this issue. Includes Unicode: Київ & café.",
+    "status": "new",
+    "tags": [
+      "sample",
+      "training"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "customer-002",
+    "customer_email": "customer2@example.com",
+    "customer_name": "Sample Customer 2",
+    "subject": "Critical error in production",
+    "description": "Synthetic support request 2. Please help us investigate this issue. Includes Unicode: Київ & café.",
+    "status": "in_progress",
+    "tags": [
+      "sample",
+      "training"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "customer-003",
+    "customer_email": "customer3@example.com",
+    "customer_name": "Sample Customer 3",
+    "subject": "Important invoice refund",
+    "description": "Synthetic support request 3. Please help us investigate this issue. Includes Unicode: Київ & café.",
+    "status": "waiting_customer",
+    "tags": [
+      "sample",
+      "training"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "customer-004",
+    "customer_email": "customer4@example.com",
+    "customer_name": "Sample Customer 4",
+    "subject": "Feature suggestion for reports",
+    "description": "Synthetic support request 4. Please help us investigate this issue. Includes Unicode: Київ & café.",
+    "status": "resolved",
+    "tags": [
+      "sample",
+      "training"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "customer-005",
+    "customer_email": "customer5@example.com",
+    "customer_name": "Sample Customer 5",
+    "subject": "Crash: steps to reproduce",
+    "description": "Synthetic support request 5. Please help us investigate this issue. Includes Unicode: Київ & café.",
+    "status": "closed",
+    "tags": [
+      "sample",
+      "training"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "customer-006",
+    "customer_email": "customer6@example.com",
+    "customer_name": "Sample Customer 6",
+    "subject": "A question for the team",
+    "description": "Synthetic support request 6. Please help us investigate this issue. Includes Unicode: Київ & café.",
+    "status": "new",
+    "tags": [
+      "sample",
+      "training"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "customer-007",
+    "customer_email": "customer7@example.com",
+    "customer_name": "Sample Customer 7",
+    "subject": "Can't access my login",
+    "description": "Synthetic support request 7. Please help us investigate this issue. Includes Unicode: Київ & café.",
+    "status": "in_progress",
+    "tags": [
+      "sample",
+      "training"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "customer-008",
+    "customer_email": "customer8@example.com",
+    "customer_name": "Sample Customer 8",
+    "subject": "Critical error in production",
+    "description": "Synthetic support request 8. Please help us investigate this issue. Includes Unicode: Київ & café.",
+    "status": "waiting_customer",
+    "tags": [
+      "sample",
+      "training"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "customer-009",
+    "customer_email": "customer9@example.com",
+    "customer_name": "Sample Customer 9",
+    "subject": "Important invoice refund",
+    "description": "Synthetic support request 9. Please help us investigate this issue. Includes Unicode: Київ & café.",
+    "status": "resolved",
+    "tags": [
+      "sample",
+      "training"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "customer-010",
+    "customer_email": "customer10@example.com",
+    "customer_name": "Sample Customer 10",
+    "subject": "Feature suggestion for reports",
+    "description": "Synthetic support request 10. Please help us investigate this issue. Includes Unicode: Київ & café.",
+    "status": "closed",
+    "tags": [
+      "sample",
+      "training"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "customer-011",
+    "customer_email": "customer11@example.com",
+    "customer_name": "Sample Customer 11",
+    "subject": "Crash: steps to reproduce",
+    "description": "Synthetic support request 11. Please help us investigate this issue. Includes Unicode: Київ & café.",
+    "status": "new",
+    "tags": [
+      "sample",
+      "training"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "customer-012",
+    "customer_email": "customer12@example.com",
+    "customer_name": "Sample Customer 12",
+    "subject": "A question for the team",
+    "description": "Synthetic support request 12. Please help us investigate this issue. Includes Unicode: Київ & café.",
+    "status": "in_progress",
+    "tags": [
+      "sample",
+      "training"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "customer-013",
+    "customer_email": "customer13@example.com",
+    "customer_name": "Sample Customer 13",
+    "subject": "Can't access my login",
+    "description": "Synthetic support request 13. Please help us investigate this issue. Includes Unicode: Київ & café.",
+    "status": "waiting_customer",
+    "tags": [
+      "sample",
+      "training"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "customer-014",
+    "customer_email": "customer14@example.com",
+    "customer_name": "Sample Customer 14",
+    "subject": "Critical error in production",
+    "description": "Synthetic support request 14. Please help us investigate this issue. Includes Unicode: Київ & café.",
+    "status": "resolved",
+    "tags": [
+      "sample",
+      "training"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "customer-015",
+    "customer_email": "customer15@example.com",
+    "customer_name": "Sample Customer 15",
+    "subject": "Important invoice refund",
+    "description": "Synthetic support request 15. Please help us investigate this issue. Includes Unicode: Київ & café.",
+    "status": "closed",
+    "tags": [
+      "sample",
+      "training"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "customer-016",
+    "customer_email": "customer16@example.com",
+    "customer_name": "Sample Customer 16",
+    "subject": "Feature suggestion for reports",
+    "description": "Synthetic support request 16. Please help us investigate this issue. Includes Unicode: Київ & café.",
+    "status": "new",
+    "tags": [
+      "sample",
+      "training"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "customer-017",
+    "customer_email": "customer17@example.com",
+    "customer_name": "Sample Customer 17",
+    "subject": "Crash: steps to reproduce",
+    "description": "Synthetic support request 17. Please help us investigate this issue. Includes Unicode: Київ & café.",
+    "status": "in_progress",
+    "tags": [
+      "sample",
+      "training"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "customer-018",
+    "customer_email": "customer18@example.com",
+    "customer_name": "Sample Customer 18",
+    "subject": "A question for the team",
+    "description": "Synthetic support request 18. Please help us investigate this issue. Includes Unicode: Київ & café.",
+    "status": "waiting_customer",
+    "tags": [
+      "sample",
+      "training"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "customer-019",
+    "customer_email": "customer19@example.com",
+    "customer_name": "Sample Customer 19",
+    "subject": "Can't access my login",
+    "description": "Synthetic support request 19. Please help us investigate this issue. Includes Unicode: Київ & café.",
+    "status": "resolved",
+    "tags": [
+      "sample",
+      "training"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "customer-020",
+    "customer_email": "customer20@example.com",
+    "customer_name": "Sample Customer 20",
+    "subject": "Critical error in production",
+    "description": "Synthetic support request 20. Please help us investigate this issue. Includes Unicode: Київ & café.",
+    "status": "closed",
+    "tags": [
+      "sample",
+      "training"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox",
+      "device_type": "desktop"
+    }
+  }
+]

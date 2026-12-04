@@ -1,0 +1,513 @@
+<?xml version='1.0' encoding='utf-8'?>
+<tickets>
+  <ticket>
+    <customer_id>customer-001</customer_id>
+    <customer_email>customer1@example.com</customer_email>
+    <customer_name>Sample Customer 1</customer_name>
+    <subject>Can't access my login</subject>
+    <description>Synthetic support request 1. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>new</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-002</customer_id>
+    <customer_email>customer2@example.com</customer_email>
+    <customer_name>Sample Customer 2</customer_name>
+    <subject>Critical error in production</subject>
+    <description>Synthetic support request 2. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>in_progress</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-003</customer_id>
+    <customer_email>customer3@example.com</customer_email>
+    <customer_name>Sample Customer 3</customer_name>
+    <subject>Important invoice refund</subject>
+    <description>Synthetic support request 3. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>waiting_customer</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-004</customer_id>
+    <customer_email>customer4@example.com</customer_email>
+    <customer_name>Sample Customer 4</customer_name>
+    <subject>Feature suggestion for reports</subject>
+    <description>Synthetic support request 4. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>resolved</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-005</customer_id>
+    <customer_email>customer5@example.com</customer_email>
+    <customer_name>Sample Customer 5</customer_name>
+    <subject>Crash: steps to reproduce</subject>
+    <description>Synthetic support request 5. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>closed</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-006</customer_id>
+    <customer_email>customer6@example.com</customer_email>
+    <customer_name>Sample Customer 6</customer_name>
+    <subject>A question for the team</subject>
+    <description>Synthetic support request 6. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>new</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-007</customer_id>
+    <customer_email>customer7@example.com</customer_email>
+    <customer_name>Sample Customer 7</customer_name>
+    <subject>Can't access my login</subject>
+    <description>Synthetic support request 7. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>in_progress</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-008</customer_id>
+    <customer_email>customer8@example.com</customer_email>
+    <customer_name>Sample Customer 8</customer_name>
+    <subject>Critical error in production</subject>
+    <description>Synthetic support request 8. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>waiting_customer</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-009</customer_id>
+    <customer_email>customer9@example.com</customer_email>
+    <customer_name>Sample Customer 9</customer_name>
+    <subject>Important invoice refund</subject>
+    <description>Synthetic support request 9. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>resolved</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-010</customer_id>
+    <customer_email>customer10@example.com</customer_email>
+    <customer_name>Sample Customer 10</customer_name>
+    <subject>Feature suggestion for reports</subject>
+    <description>Synthetic support request 10. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>closed</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-011</customer_id>
+    <customer_email>customer11@example.com</customer_email>
+    <customer_name>Sample Customer 11</customer_name>
+    <subject>Crash: steps to reproduce</subject>
+    <description>Synthetic support request 11. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>new</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-012</customer_id>
+    <customer_email>customer12@example.com</customer_email>
+    <customer_name>Sample Customer 12</customer_name>
+    <subject>A question for the team</subject>
+    <description>Synthetic support request 12. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>in_progress</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-013</customer_id>
+    <customer_email>customer13@example.com</customer_email>
+    <customer_name>Sample Customer 13</customer_name>
+    <subject>Can't access my login</subject>
+    <description>Synthetic support request 13. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>waiting_customer</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-014</customer_id>
+    <customer_email>customer14@example.com</customer_email>
+    <customer_name>Sample Customer 14</customer_name>
+    <subject>Critical error in production</subject>
+    <description>Synthetic support request 14. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>resolved</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-015</customer_id>
+    <customer_email>customer15@example.com</customer_email>
+    <customer_name>Sample Customer 15</customer_name>
+    <subject>Important invoice refund</subject>
+    <description>Synthetic support request 15. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>closed</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-016</customer_id>
+    <customer_email>customer16@example.com</customer_email>
+    <customer_name>Sample Customer 16</customer_name>
+    <subject>Feature suggestion for reports</subject>
+    <description>Synthetic support request 16. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>new</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-017</customer_id>
+    <customer_email>customer17@example.com</customer_email>
+    <customer_name>Sample Customer 17</customer_name>
+    <subject>Crash: steps to reproduce</subject>
+    <description>Synthetic support request 17. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>in_progress</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-018</customer_id>
+    <customer_email>customer18@example.com</customer_email>
+    <customer_name>Sample Customer 18</customer_name>
+    <subject>A question for the team</subject>
+    <description>Synthetic support request 18. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>waiting_customer</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-019</customer_id>
+    <customer_email>customer19@example.com</customer_email>
+    <customer_name>Sample Customer 19</customer_name>
+    <subject>Can't access my login</subject>
+    <description>Synthetic support request 19. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>resolved</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-020</customer_id>
+    <customer_email>customer20@example.com</customer_email>
+    <customer_name>Sample Customer 20</customer_name>
+    <subject>Critical error in production</subject>
+    <description>Synthetic support request 20. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>closed</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-021</customer_id>
+    <customer_email>customer21@example.com</customer_email>
+    <customer_name>Sample Customer 21</customer_name>
+    <subject>Important invoice refund</subject>
+    <description>Synthetic support request 21. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>new</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-022</customer_id>
+    <customer_email>customer22@example.com</customer_email>
+    <customer_name>Sample Customer 22</customer_name>
+    <subject>Feature suggestion for reports</subject>
+    <description>Synthetic support request 22. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>in_progress</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-023</customer_id>
+    <customer_email>customer23@example.com</customer_email>
+    <customer_name>Sample Customer 23</customer_name>
+    <subject>Crash: steps to reproduce</subject>
+    <description>Synthetic support request 23. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>waiting_customer</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-024</customer_id>
+    <customer_email>customer24@example.com</customer_email>
+    <customer_name>Sample Customer 24</customer_name>
+    <subject>A question for the team</subject>
+    <description>Synthetic support request 24. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>resolved</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-025</customer_id>
+    <customer_email>customer25@example.com</customer_email>
+    <customer_name>Sample Customer 25</customer_name>
+    <subject>Can't access my login</subject>
+    <description>Synthetic support request 25. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>closed</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-026</customer_id>
+    <customer_email>customer26@example.com</customer_email>
+    <customer_name>Sample Customer 26</customer_name>
+    <subject>Critical error in production</subject>
+    <description>Synthetic support request 26. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>new</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-027</customer_id>
+    <customer_email>customer27@example.com</customer_email>
+    <customer_name>Sample Customer 27</customer_name>
+    <subject>Important invoice refund</subject>
+    <description>Synthetic support request 27. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>in_progress</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-028</customer_id>
+    <customer_email>customer28@example.com</customer_email>
+    <customer_name>Sample Customer 28</customer_name>
+    <subject>Feature suggestion for reports</subject>
+    <description>Synthetic support request 28. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>waiting_customer</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-029</customer_id>
+    <customer_email>customer29@example.com</customer_email>
+    <customer_name>Sample Customer 29</customer_name>
+    <subject>Crash: steps to reproduce</subject>
+    <description>Synthetic support request 29. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>resolved</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>customer-030</customer_id>
+    <customer_email>customer30@example.com</customer_email>
+    <customer_name>Sample Customer 30</customer_name>
+    <subject>A question for the team</subject>
+    <description>Synthetic support request 30. Please help us investigate this issue. Includes Unicode: Київ &amp; café.</description>
+    <status>closed</status>
+    <tags>
+      <tag>sample</tag>
+      <tag>training</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+</tickets>
