@@ -1,14 +1,48 @@
 # Documentation model provenance
 
-All five audience documents are currently drafts from one model. The assignment's different-model requirement is **not satisfied yet**. No alternate model run or comparison is claimed.
+## Current status (2026-12-03)
 
-| Document | Audience | Actual drafting model | Attempt | Review status |
+The four audience documents named in TASKS.md Task 4 now come from **four different drafting models from two providers**. HOWTORUN.md is the fifth file. It shares the developer-document model, as this log already allowed. Whether HOWTORUN counts as the fifth file, and the Go backend deviation, still need instructor acceptance.
+
+| Document | Audience | Current drafting model | Attempt | Review status |
 | --- | --- | --- | --- | --- |
-| README.md | Developers | gpt-6.1-sol (Codex, high effort) | 2026-11-25-02 | Commands cross-checked against implementation |
-| HOWTORUN.md | Operators/developers | gpt-6.1-sol (Codex, high effort) | 2026-11-25-02 | Native path exercised; Docker unverified |
-| API_REFERENCE.md | API consumers | gpt-6.1-sol (Codex, high effort) | 2026-11-25-02 | Examples/schemas cross-checked; endpoints tested |
-| ARCHITECTURE.md | Technical leads | gpt-6.1-sol (Codex, high effort) | 2026-11-25-02 | Matches code; diagrams not rendered |
-| TESTING_GUIDE.md | QA | gpt-6.1-sol (Codex, high effort) | 2026-11-25-02 | Reports actual observed results and limits |
+| README.md | Developers | gpt-6.1-sol (Codex, high effort) | 2026-11-25-02, revised 2026-11-29 | Commands cross-checked against implementation. Reviewer edits by claude-opus-5-5: provenance sentence (2026-12-03) and a "Screenshots" section embedding existing images (2026-12-04, user prompt "додай скріншоти в readme"). The drafted text is unchanged |
+| HOWTORUN.md | Operators/developers | gpt-6.1-sol (Codex, high effort) | 2026-11-25-02, revised 2026-11-29 | Native path exercised; Docker unverified |
+| API_REFERENCE.md | API consumers | **claude-sonnet-5-5** (Claude Code subagent) | 2026-12-03-sonnet | Rewritten from scratch. Claims checked against Go source by drafter (file:line list) and spot-checked by reviewer. Examples derived from source, **not captured from a live server** |
+| ARCHITECTURE.md | Technical leads | **claude-opus-5-5** (Claude Code main session) | 2026-12-03-opus | Rewritten from scratch. Claims checked against src/support/*.go, main.go, vite.config.ts, Dockerfile, compose.yaml. Mermaid not visually rendered |
+| TESTING_GUIDE.md | QA engineers | **claude-haiku-5-5** (Claude Code subagent) | 2026-12-03-haiku | Rewritten from scratch. Case counts recounted from test files; frontend tests re-run (16 passed). Go coverage profile re-checked with check-coverage.py. Benchmarks **not re-run** |
+
+Mermaid diagrams: README 1, ARCHITECTURE 3, TESTING_GUIDE 1 (5 in total, at least 3 required).
+
+## Multi-model documentation run — 2026-12-03
+
+Exact user prompts (translated from Ukrainian): (1) "some changes are needed, because MODEL_PROVENANCE.md requires that not one model does all five documents. TASKS.md. Give proposals for what you can do". (2) After the proposal: "make a commit without co-authored, I choose scope B". Scope B is: README + HOWTORUN keep gpt-6.1-sol; API_REFERENCE → Sonnet; ARCHITECTURE → Opus; TESTING_GUIDE → Haiku.
+
+Context commit: `98516e3` (React migration and component refactor, committed before drafting).
+
+Tool: Claude Code CLI. The main session model is `claude-opus-5-5`, from the session's system environment. Subagents were launched through the Agent tool with an explicit `model` parameter (`sonnet` → `claude-sonnet-5-5`, `haiku` → `claude-haiku-5-5`), and each reported its own model identifier in its final report. Effort was not exposed.
+
+Roles: each document had exactly one drafting model. claude-opus-5-5 reviewed the Sonnet and Haiku drafts. That review is separate from drafting and is not counted as an extra model.
+
+Prompt given to each subagent (summary; the full text follows the template below): "Using homework-2/TASKS.md (Task 4 item N), the current implementation …, rewrite <document> from scratch for <audience>. Read the existing file only to learn what exists, but write your own document. Preserve verified behavior and explicit limitations. Do not invent coverage, timings, test counts or model use. Do not modify any other file. Return a structure summary, a list of claims checked (file:line), commands run, and open doubts."
+
+Environment limitation: the Go toolchain is **not installed** in this machine's shell PATH during this run. Consequences:
+- Sonnet could not start the server, so API_REFERENCE examples are derived from source, not recorded responses.
+- Haiku could not run `go test` or benchmarks. The benchmark table and the Go coverage figures are carried over from the earlier verified runs (2026-11-25), and the guide labels them as such.
+- Haiku did re-run `npx vitest run` (3 files, 16 tests passed) and `python3 scripts/check-coverage.py docs/coverage.out` (375/403 = 93.0521%).
+
+Reviewer spot-checks by claude-opus-5-5:
+- Mermaid counts.
+- The 35 unit table cases: 9 + 6 + 5 + 5 + 10.
+- Haiku's finding that no automated test reads `tests/fixtures/*`. Confirmed: malformed inputs are inlined in the Go tests.
+- Benchmark values match the previous guide.
+- API section headings cover every route registered in `http.go`.
+
+Outcome: all three new drafts accepted without content changes. Recommended follow-up where Go is available: `sh scripts/verify.sh`, the benchmark command, and a live curl pass over API_REFERENCE examples.
+
+## Earlier history (single-model drafts)
+
+Until 2026-12-03, all five documents were drafted by gpt-6.1-sol (attempt 2026-11-25-02):
 
 Model evidence is the active Codex thread's runtime turn_context record, not the product brand. Exact user prompt for this implementation continuation was `confirm`; it refers to the preceding full planning prompt and staged plan in Obsidian Homework 2 Prompt Log. No separate user-authored document-generation prompt was issued.
 
@@ -36,4 +70,4 @@ document changes and a list of claims checked against source. Record the actual
 model identifier and exact prompt in Homework 2 Prompt Log.md.
 ```
 
-Use distinct actual drafting models for the four named audience documents when available; HOWTORUN can share the developer-document model. Keep unknown model IDs marked unknown until evidence is available. The fifth-file interpretation and Go deviation still need instructor acceptance.
+Distinct drafting models for the four named audience documents were applied on 2026-12-03 (see above). Future revisions should keep each document's drafting model, or record a change here. Keep unknown model IDs marked unknown until evidence is available. The fifth-file interpretation and Go deviation still need instructor acceptance.
