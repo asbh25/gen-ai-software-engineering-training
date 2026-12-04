@@ -8,9 +8,9 @@ The four audience documents named in TASKS.md Task 4 now come from **four differ
 | --- | --- | --- | --- | --- |
 | README.md | Developers | gpt-6.1-sol (Codex, high effort) | 2026-11-25-02, revised 2026-11-29 | Commands cross-checked against implementation. Reviewer edits by claude-opus-5-5: provenance sentence (2026-12-03) and a "Screenshots" section embedding existing images (2026-12-04, user prompt "додай скріншоти в readme"). The drafted text is unchanged |
 | HOWTORUN.md | Operators/developers | gpt-6.1-sol (Codex, high effort) | 2026-11-25-02, revised 2026-11-29 | Native path exercised; Docker unverified |
-| API_REFERENCE.md | API consumers | **claude-sonnet-5-5** (Claude Code subagent) | 2026-12-03-sonnet | Rewritten from scratch. Claims checked against Go source by drafter (file:line list) and spot-checked by reviewer. Examples derived from source, **not captured from a live server** |
+| API_REFERENCE.md | API consumers | **claude-sonnet-5-5** (Claude Code subagent) | 2026-12-03-sonnet | Rewritten from scratch. Claims checked against Go source by drafter (file:line list) and spot-checked by reviewer. Examples were derived from source on 2026-12-03 and **verified against a live server on 2026-12-04** (44/44 checks). Reviewer added one note on JSON escaping |
 | ARCHITECTURE.md | Technical leads | **claude-opus-5-5** (Claude Code main session) | 2026-12-03-opus | Rewritten from scratch. Claims checked against src/support/*.go, main.go, vite.config.ts, Dockerfile, compose.yaml. Mermaid not visually rendered |
-| TESTING_GUIDE.md | QA engineers | **claude-haiku-5-5** (Claude Code subagent) | 2026-12-03-haiku | Rewritten from scratch. Case counts recounted from test files; frontend tests re-run (16 passed). Go coverage profile re-checked with check-coverage.py. Benchmarks **not re-run** |
+| TESTING_GUIDE.md | QA engineers | **claude-haiku-5-5** (Claude Code subagent) | 2026-12-03-haiku | Rewritten from scratch. Case counts recounted from test files; frontend tests re-run (16 passed). On 2026-12-04 the reviewer refreshed the measured data (benchmarks, coverage dates, re-run table) after a full verification run. Structure and prose by the drafter are unchanged |
 
 Mermaid diagrams: README 1, ARCHITECTURE 3, TESTING_GUIDE 1 (5 in total, at least 3 required).
 
@@ -26,7 +26,7 @@ Roles: each document had exactly one drafting model. claude-opus-5-5 reviewed th
 
 Prompt given to each subagent (summary; the full text follows the template below): "Using homework-2/TASKS.md (Task 4 item N), the current implementation …, rewrite <document> from scratch for <audience>. Read the existing file only to learn what exists, but write your own document. Preserve verified behavior and explicit limitations. Do not invent coverage, timings, test counts or model use. Do not modify any other file. Return a structure summary, a list of claims checked (file:line), commands run, and open doubts."
 
-Environment limitation: the Go toolchain is **not installed** in this machine's shell PATH during this run. Consequences:
+Environment limitation on 2026-12-03 (resolved 2026-12-04, see below): the Go toolchain was **not installed** in this machine's shell PATH. Consequences at the time:
 - Sonnet could not start the server, so API_REFERENCE examples are derived from source, not recorded responses.
 - Haiku could not run `go test` or benchmarks. The benchmark table and the Go coverage figures are carried over from the earlier verified runs (2026-11-25), and the guide labels them as such.
 - Haiku did re-run `npx vitest run` (3 files, 16 tests passed) and `python3 scripts/check-coverage.py docs/coverage.out` (375/403 = 93.0521%).
@@ -38,7 +38,26 @@ Reviewer spot-checks by claude-opus-5-5:
 - Benchmark values match the previous guide.
 - API section headings cover every route registered in `http.go`.
 
-Outcome: all three new drafts accepted without content changes. Recommended follow-up where Go is available: `sh scripts/verify.sh`, the benchmark command, and a live curl pass over API_REFERENCE examples.
+Outcome: all three new drafts accepted without content changes on 2026-12-03.
+
+## Full verification with Go — 2026-12-04
+
+Exact user prompt: `2`, selecting the option "install Go and remove the caveat by real verification". Performed by claude-opus-5-5 (reviewer role, no redrafting).
+
+- Installed Go 1.27.4 via Homebrew (`brew install go`).
+- `sh scripts/verify.sh` passed. Go race tests passed, coverage 375/403 = 93.0521% (identical to 2026-11-25), `go vet` clean, frontend type check and build passed, Vitest 3 files / 16 tests passed with branches at 94.52%. This regenerated `docs/coverage.out`, `docs/backend-coverage.html` and `docs/verification.html`.
+- `go test ./src/support -run '^$' -bench . -benchtime=100x -count=1` passed on Apple M4 Max. The new numbers replaced the carried-over table in TESTING_GUIDE.md section 6.
+- `npm run e2e` against a disposable database passed 2 Playwright tests and refreshed `ui.png`, `ui-mobile.png` and `test_coverage.png`.
+- A live check of API_REFERENCE.md ran against a server built from this commit, on a disposable database. It was a one-off Python script, not committed.
+  - It made 44 assertions covering all 8 routes: status codes, the `Location` and `nosniff` headers, the response key set, defaults, the doc's classification and reasoning example, validation field messages, 413/415 errors, PUT override and `resolved_at` behaviour, explicit-classify reset, all three sample imports (50/20/30), the mixed-fixture summary example, malformed-file errors, DTD rejection, filters, ordering, plain-text 405, and delete/404.
+  - All 44 passed. The documented cURL commands for create, import (CSV/JSON/XML), PUT, auto-classify and delete were also run as written: 201/200/200/200/204.
+  - The only discrepancy was cosmetic: raw responses escape `>` as `\u003e`. A note was added to API_REFERENCE.md.
+
+Reviewer data edits on 2026-12-04:
+- TESTING_GUIDE.md sections 3.1, 6, 7.1–7.3 and 8 (measured values and re-run status only).
+- API_REFERENCE.md: one sentence on JSON escaping.
+- README.md: screenshot date.
+The authorship of the drafts is unchanged.
 
 ## Earlier history (single-model drafts)
 

@@ -141,7 +141,7 @@ Returned by `POST /tickets/{id}/auto-classify` and stored in a ticket's `classif
 | `category` | string | One of the category values |
 | `priority` | string | One of the priority values |
 | `confidence` | number | `0.8` if a category keyword matched, otherwise `0.3`. This is a rule score, not a probability. |
-| `reasoning` | string | Human-readable explanation |
+| `reasoning` | string | Human-readable explanation. Raw responses show `>` as `\u003e` (Go's JSON encoder escapes `<`, `>`, `&`); any JSON parser decodes it back |
 | `keywords` | array of strings | Keywords that matched (`[]` if none) |
 | `rule_version` | string | `rules-v1` for automatic results, `manual` for manual overrides |
 

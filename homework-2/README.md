@@ -34,7 +34,7 @@ flowchart LR
 
 ## Screenshots
 
-Captured by the Playwright workflow (`npm run e2e`) against the real API on 2026-11-29.
+Captured by the Playwright workflow (`npm run e2e`) against the real API on 2026-12-04.
 
 **Agent workspace (desktop)**: ticket inbox with filters, ticket details with the last automatic classification, and an import summary.
 
