@@ -2,7 +2,7 @@
 # Runs the agent pipeline with Claude Code in non-interactive mode.
 #
 # Usage: ./run-pipeline.sh [--dry-run] [bug-dir]     (default: context/bugs/001)
-#   --dry-run   print each agent's model, tools and skills without calling the CLI
+#   --dry-run   print each agent's model, tools, skills and write paths without calling the CLI
 #   BUDGET_USD  spending cap per agent, in US dollars (default: 2)
 set -euo pipefail
 
@@ -11,6 +11,8 @@ LOG_DIR="$ROOT/logs"
 BUDGET_USD="${BUDGET_USD:-2}"
 DRY_RUN=0
 BUG_DIR="context/bugs/001"
+# Run order of the six agents. A dry run lists all of them.
+AGENTS="bug-researcher research-verifier bug-planner bug-fixer security-verifier unit-test-generator"
 
 die() {
   echo "pipeline: $*" >&2
@@ -32,7 +34,7 @@ list_field() {
     NR == 1 && $0 == "---" { inside = 1; next }
     inside && $0 == "---" { exit }
     inside && $0 == key { listing = 1; next }
-    listing && /^[ \t]*-[ \t]+/ { sub(/^[ \t]*-[ \t]+/, ""); print; next }
+    listing && /^[ \t]*-[ \t]+/ { sub(/^[ \t]*-[ \t]+/, ""); gsub(/"/, ""); print; next }
     { listing = 0 }
   ' "$1"
 }
@@ -65,25 +67,38 @@ run_agent() {
     skills+="${skills:+,}$skill"
   done
 
+  # Paths the agent may write, with {bug_dir} filled in.
+  local writes=() path
+  while IFS= read -r path; do
+    [[ -n "$path" ]] && writes+=("$path")
+  done < <(list_field "$file" writes | sed "s|{bug_dir}|$BUG_DIR|g")
+
   # "Bash(npm test:*)" makes the Bash tool available but approves only that command.
-  # Write and Edit are approved inside the project folder only.
-  local allowed=()
+  # Write and Edit are approved for the agent's write paths only.
+  local allowed=() may_write=0
   while IFS= read -r entry; do
     case "$entry" in
-      Write | Edit) allowed+=("Edit(./**)") ;;
+      Write | Edit) may_write=1 ;;
       *) allowed+=("$entry") ;;
     esac
   done < <(tr ',' '\n' <<<"$tools" | sed 's/^ *//; s/ *$//')
+  if [[ "$may_write" == 1 ]]; then
+    [[ ${#writes[@]} -gt 0 ]] || die "$name: may write but lists no write paths"
+    for path in "${writes[@]}"; do allowed+=("Edit(./$path)"); done
+  fi
   tool_names="$(tr ',' '\n' <<<"$tools" | sed 's/^ *//; s/ *$//; s/(.*//' | awk '!seen[$0]++' | paste -sd, -)"
 
   echo "==> $name"
   echo "    model:  $model"
   echo "    tools:  $tools"
   echo "    skills: ${skills:-none}"
+  echo "    writes: ${writes[*]:-nothing}"
   [[ "$DRY_RUN" == 1 ]] && return 0
 
   mkdir -p "$LOG_DIR"
-  local out="$LOG_DIR/$name.json" err="$LOG_DIR/$name.err"
+  local out="$LOG_DIR/$name.json" err="$LOG_DIR/$name.err" status=0 before
+  before="$(mktemp)"
+  node "$ROOT/scripts/boundaries.mjs" snapshot "$ROOT" "$before"
   (
     cd "$ROOT"
     claude -p "$prompt" \
@@ -97,7 +112,13 @@ run_agent() {
       --no-session-persistence \
       --max-budget-usd "$BUDGET_USD" \
       --output-format json </dev/null >"$out" 2>"$err"
-  ) || die "$name: the CLI failed, see logs/$name.err and logs/$name.json"
+  ) || status=$?
+
+  # Checked first, so a failed run cannot hide an out-of-bounds change.
+  node "$ROOT/scripts/boundaries.mjs" check "$ROOT" "$before" ${writes[@]+"${writes[@]}"} ||
+    die "$name: changed files it must not change"
+  rm -f "$before"
+  [[ "$status" == 0 ]] || die "$name: the CLI failed, see logs/$name.err and logs/$name.json"
 
   # Fails on an error result, or if the requested model did not run.
   node -e '
@@ -139,15 +160,20 @@ main() {
       *) BUG_DIR="${arg%/}" ;;
     esac
   done
+  # The folder name goes into permission rules, so keep it to plain characters.
+  [[ "$BUG_DIR" =~ ^context/bugs/[A-Za-z0-9_-]+$ ]] || die "bug folder must look like context/bugs/001"
 
-  if [[ "$DRY_RUN" == 0 ]]; then
-    command -v claude >/dev/null || die "the claude CLI is not installed"
-    # Claude Code refuses writes under .claude/, so every agent would fail there.
-    [[ "$ROOT/" != */.claude/* ]] || die "move the project out of the .claude/ folder first"
+  if [[ "$DRY_RUN" == 1 ]]; then
+    local name
+    for name in $AGENTS; do run_agent "$name" ""; done
+    return 0
   fi
 
-  # Order: Bug Researcher, Research Verifier, Bug Planner, Bug Fixer,
-  # then Security Verifier and Unit Test Generator. Stages are added as agents are written.
+  command -v claude >/dev/null || die "the claude CLI is not installed"
+  # Claude Code refuses writes under .claude/, so every agent would fail there.
+  [[ "$ROOT/" != */.claude/* ]] || die "move the project out of the .claude/ folder first"
+
+  # Only the verifier stage is connected. The other five stages are not wired yet.
   stage_research_verifier
 
   echo "==> pipeline finished"

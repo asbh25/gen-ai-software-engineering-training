@@ -34,18 +34,18 @@ A reference without a snippet is `EXACT` if the cited lines hold what the text s
 
 ## 4. Coverage
 
-Coverage is **complete** when every bug and security issue listed in `bug-context.md` has at least one critical claim with a reference. Without a `bug-context.md`, record coverage as `not assessed` and treat it as complete.
+Coverage is **complete** when every bug and security issue listed in `bug-context.md` has at least one critical claim. Without a `bug-context.md`, record coverage as `not assessed` and treat it as complete.
 
 ## 5. Quality levels
 
-Apply the levels from top to bottom. The first level whose conditions **all** hold is the result.
+Check the rows from top to bottom. The first level with **any** matching condition is the result.
 
-| Level | Conditions | Result |
-|-------|------------|--------|
-| `EXCELLENT` | All references `EXACT`. All claims `CONFIRMED`. Coverage complete. | PASS |
-| `GOOD` | All references `EXACT` or `DRIFTED`. No claim `REFUTED`. All critical claims `CONFIRMED`. Coverage complete. | PASS |
-| `FAIR` | At least 80% of references `EXACT` or `DRIFTED`. All critical references `EXACT` or `DRIFTED`. All critical claims `CONFIRMED`. Coverage complete. | FAIL |
-| `POOR` | Anything else, including research with no references. | FAIL |
+| Level | Result | Applies when any of these is true |
+|-------|--------|-----------------------------------|
+| `FAILED` | FAIL | A reference is `MISMATCH` or `MISSING` (incorrect reference). A critical claim is `REFUTED`, `UNVERIFIABLE` or has no reference (unsupported conclusion). The research has no references. |
+| `NEEDS_REVISION` | FAIL | Coverage is incomplete (missing evidence). A claim that is not critical is `REFUTED` (significant inaccuracy). |
+| `GOOD` | PASS | Minor omissions only: a reference is `DRIFTED` or has no snippet, or a claim that is not critical is `UNVERIFIABLE`. |
+| `EXCELLENT` | PASS | None of the above: all claims verified, all references accurate and quoted, coverage complete. |
 
 `PASS` means the Bug Planner may build on the research, using the corrected line numbers. `FAIL` means the research must be redone first.
 
@@ -59,7 +59,9 @@ Use these headings, in this order. The two `Verification Result` and `Research Q
 ## Verification Summary
 
 Verification Result: PASS | FAIL
-Research Quality: EXCELLENT | GOOD | FAIR | POOR
+Research Quality: EXCELLENT | GOOD | NEEDS_REVISION | FAILED
+
+**Decision reasoning**: <one or two sentences on why this is a PASS or a FAIL, citing discrepancy IDs>
 
 | Metric | Value |
 |--------|-------|
@@ -88,7 +90,7 @@ One block per reference that is not `EXACT` and per claim that is not `CONFIRMED
 
 **Level**: <level>
 
-**Reasoning**: <which conditions of the level held, and which condition of the level above failed, citing discrepancy IDs>
+**Reasoning**: <which conditions of the level matched, citing discrepancy IDs, and why no level higher in the table applies>
 
 ## References
 
