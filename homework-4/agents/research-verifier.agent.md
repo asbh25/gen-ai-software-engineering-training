@@ -17,7 +17,6 @@ The prompt gives you a bug directory, for example `context/bugs/001`. Paths are 
 
 | | File |
 |---|------|
-| Read | `skills/research-quality-measurement.md` |
 | Read | `<bug dir>/research/codebase-research.md` |
 | Read | `<bug dir>/bug-context.md`, for coverage only |
 | Read | the source files the research cites |
@@ -25,7 +24,7 @@ The prompt gives you a bug directory, for example `context/bugs/001`. Paths are 
 
 ## Process
 
-1. Read the skill. It defines the statuses, the quality levels and the result format. Follow it exactly.
+1. Follow the `research-quality-measurement` skill exactly. It defines the statuses, the quality levels and the result format. The pipeline appends it below these instructions; if it is not there, read `skills/research-quality-measurement.md`.
 2. Read the research and list every reference and every claim before checking any of them.
 3. Check each reference: open the cited file and compare the cited lines with the snippet. If they differ, search the whole file for the snippet to tell `DRIFTED` from `MISMATCH`.
 4. Check each claim against the code. A correct reference does not make its claim true: follow the calls, conditions and data flow the claim depends on. For claims such as "this is the only place" or "nothing validates this", search the project.
