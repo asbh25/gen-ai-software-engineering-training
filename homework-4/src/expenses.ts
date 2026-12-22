@@ -30,7 +30,7 @@ export function parseLabel(name: string, text: string): string {
 }
 
 export function addExpense(expenses: Expense[], fields: Omit<Expense, 'id'>): Expense {
-  const expense = { id: expenses.length + 1, ...fields };
+  const expense = { id: expenses.reduce((max, { id }) => Math.max(max, id), 0) + 1, ...fields };
   expenses.push(expense);
   return expense;
 }
@@ -39,7 +39,7 @@ export function filterExpenses(expenses: Expense[], { from, to, category }: Filt
   return expenses.filter(
     (expense) =>
       (!from || expense.date >= from) &&
-      (!to || expense.date < to) &&
+      (!to || expense.date <= to) &&
       (!category || expense.category === category),
   );
 }
