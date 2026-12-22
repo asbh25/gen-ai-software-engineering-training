@@ -7,6 +7,28 @@
 - [Claude Code](https://claude.com/claude-code) on the `PATH` and signed in, with access to `claude-opus-5-6` and `claude-sonnet-5-6`. Tested with version 2.1.356. Only the pipeline needs it.
 - The project must not be inside a `.claude/` folder, because Claude Code refuses writes there.
 
+## AI authentication
+
+The pipeline uses your Claude Code sign-in. The app and its tests need none.
+
+```bash
+claude auth login    # sign in with your Anthropic account
+claude auth status   # should show "loggedIn": true
+```
+
+Tested with a claude.ai account. Claude Code can also use an `ANTHROPIC_API_KEY` environment variable; that was not tested here. The pipeline does not read your Claude Code settings files, so set any sign-in variables in the shell.
+
+## Configuration
+
+| What | How | Default |
+|------|-----|---------|
+| Spending cap per agent, US dollars | `BUDGET_USD=1 npm run pipeline` | 2 |
+| Folder for the app's data | `EXPENSES_DIR=/path` | `./data` |
+| Another bug folder, holding its own `bug-context.md` | `npm run pipeline -- context/bugs/002` | `context/bugs/001` |
+| An agent's model, tools, skills or write paths | frontmatter of `agents/<name>.agent.md` | see each file |
+
+No `.env` file or other configuration is needed.
+
 ## Set up
 
 ```bash
@@ -20,6 +42,7 @@ npm ci
 npm start --silent -- add 12.50 food lunch --date 2026-03-01
 npm start --silent -- list
 npm start --silent -- total --from 2026-03-01 --to 2026-03-31
+npm start --silent -- delete 1
 npm start --silent -- backup march-2026
 npm start --silent -- help
 ```
