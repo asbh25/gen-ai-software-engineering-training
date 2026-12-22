@@ -6,6 +6,8 @@ tools: Read, Grep, Glob, Edit, Write, Bash(npm test:*)
 writes:
   - tests/**
   - "{bug_dir}/test-report.md"
+add_only:
+  - tests/**
 skills:
   - unit-tests-FIRST
 ---
