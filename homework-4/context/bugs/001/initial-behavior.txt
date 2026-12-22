@@ -1,0 +1,35 @@
+
+## 1. Date range
+$ expenses add 10 food --date 2026-03-30
+added #1
+$ expenses add 20 food --date 2026-03-31
+added #2
+$ expenses list --from 2026-03-01 --to 2026-03-31
+#1  2026-03-30  10.00  food
+$ expenses total --from 2026-03-01 --to 2026-03-31
+food: 10.00
+total: 10.00
+
+## 2. Delete after adding
+$ expenses add 10 food rent --date 2026-03-01
+added #1
+$ expenses add 20 food milk --date 2026-03-02
+added #2
+$ expenses delete 1
+deleted #1
+$ expenses add 30 food bread --date 2026-03-03
+added #2
+$ expenses list
+#2  2026-03-02  20.00  food  milk
+#2  2026-03-03  30.00  food  bread
+$ expenses delete 2
+deleted #2
+$ expenses list
+no expenses
+
+## 3. Backup name
+$ expenses add 10 food --date 2026-03-01
+added #1
+$ expenses backup '$(touch injected)'
+backup written to data-3/backups/$(touch injected).json
+RESULT: the text in the backup name was executed
