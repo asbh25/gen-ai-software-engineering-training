@@ -1,4 +1,6 @@
-// Placeholder entry point. The sample application (Task 5) replaces it.
-export const appName = 'homework-4-sample-app';
+import { run } from './cli.js';
 
-console.log(appName);
+const { code, output } = run(process.argv.slice(2), process.env.EXPENSES_DIR ?? 'data');
+
+(code === 0 ? console.log : console.error)(output);
+process.exitCode = code;
